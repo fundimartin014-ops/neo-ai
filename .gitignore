@@ -55,3 +55,4 @@ free-llm-gateway/
 dist/
 build/
 *.egg-info/
+*.bak*
