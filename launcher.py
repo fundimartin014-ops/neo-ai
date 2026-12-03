@@ -733,8 +733,10 @@ def init_brain(plugins, llm, agent_core=None):
 # =====================================================================
 # EMBEDDED API SERVER
 # =====================================================================
-API_HOST = os.getenv("NEO_API_HOST", "127.0.0.1")
-API_PORT = int(os.getenv("NEO_API_PORT", "8000"))
+# Render sets $PORT dynamically; fall back to NEO_API_PORT for local dev.
+# Bind 0.0.0.0 so Render's proxy can reach the container.
+API_HOST = os.getenv("NEO_API_HOST", "0.0.0.0")
+API_PORT = int(os.getenv("PORT") or os.getenv("NEO_API_PORT") or "8000")
 
 class NeoAPIServer:
     def __init__(self, brain, agent_core, llm):

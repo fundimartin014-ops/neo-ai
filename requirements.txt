@@ -34,3 +34,7 @@ pydantic>=2.0.0
 
 # ─── Optional: Firebase Admin ───
 # firebase-admin>=6.0.0
+
+# --- Added for Render deploy (2026-12-03) ---
+beautifulsoup4>=4.12
+antlr4-python3-runtime>=4.13
