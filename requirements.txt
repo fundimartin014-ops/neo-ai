@@ -1,6 +1,13 @@
 # ═══════════════════════════════════════════════════════════════
-# NEO AI — Production Requirements for TRAININGBOT2
+# NEO AI — Production Requirements 
 # ═══════════════════════════════════════════════════════════════
+# NOTE: antlr4-python3-runtime MUST match the ANTLR tool version used
+# to regenerate any *.g4 parsers in this repo. Currently generated with
+# 4.11.1 — bump this pin in the same commit if you regenerate the grammar.
+# ═══════════════════════════════════════════════════════════════
+
+# Prefer CPU-only torch wheels on Render (no GPU → skips ~2 GB of nvidia-*)
+--extra-index-url https://download.pytorch.org/whl/cpu
 
 # ─── Web Framework ───
 flask>=2.3.0
@@ -29,12 +36,15 @@ psycopg2-binary>=2.9.0
 python-dateutil>=2.8.0
 pydantic>=2.0.0
 
-# ─── Optional: Telegram Bot ───
-# python-telegram-bot>=20.0
-
-# ─── Optional: Firebase Admin ───
-# firebase-admin>=6.0.0
-
-# --- Added for Render deploy (2026-12-03) ---
+# ─── Parsing / Scraping ───
 beautifulsoup4>=4.12
-antlr4-python3-runtime>=4.13
+antlr4-python3-runtime==4.11.1
+
+# ─── Required at import time by fundibrain.FundiBrain ───
+duckduckgo-search>=6.0.0
+
+# ─── Optional: enable only if you use the feature ───
+# reportlab>=4.0.0          # report_plugin → PDF reports at /reports/*
+# sounddevice>=0.4.6        # voice_trainer_plugin (needs PortAudio on Linux)
+# python-telegram-bot>=20.0
+# firebase-admin>=6.0.0
