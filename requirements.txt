@@ -49,3 +49,8 @@ duckduckgo-search>=6.0.0
 # python-telegram-bot>=20.0
 # firebase-admin>=6.0.0
 flask-limiter>=4.0
+
+# --- Added for Render deploy (2026-12-13) ---
+# Required by fundibrain.py and agents/persistence/db.py
+playwright>=1.48
+aiosqlite>=0.20
