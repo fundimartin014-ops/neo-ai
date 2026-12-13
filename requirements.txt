@@ -54,3 +54,19 @@ flask-limiter>=4.0
 # Required by fundibrain.py and agents/persistence/db.py
 playwright>=1.48
 aiosqlite>=0.20
+
+# --- Added for Render deploy (2026-12-13, round 2) ---
+# Required at startup by agents/api_server.py and fundibrain.py
+fastapi>=0.115
+uvicorn>=0.34
+loguru>=0.7
+
+# Note: sounddevice / vosk / pyaudio / kokoro-onnx / faster-whisper
+# are intentionally omitted — they require system audio libraries
+# (PortAudio, ALSA) that Render's free tier doesn't provide.
+# voice_trainer_plugin.py fails gracefully on Render, which is correct.
+
+# --- Added after import scan (2026-12-13, round 3) ---
+# Only things that import at module load, not lazily
+python-multipart>=0.0.20
+tenacity>=9.0
