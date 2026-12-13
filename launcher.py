@@ -630,7 +630,7 @@ def init_llm():
         llm = LocalLLM(model="qwen2.5:1.5b")
         if llm._ollama_ready:
             logger.info("[Neo] LLM initialized (Ollama fallback ready)")
-        if llm.groq_key or llm.or_key or llm.moon_key or llm.replicate_key:
+        if llm.groq_key or getattr(llm, 'openrouter_key', '') or getattr(llm, 'or_key', '') or llm.moon_key or llm.replicate_key:
             logger.info("[Neo] Cloud keys loaded (will be tested on first call)")
         return llm
     except Exception as e:
@@ -1192,7 +1192,7 @@ def _warmup_agent_core(agent_core):
     try:
         vs = agent_core.get("vector_store")
         if vs and hasattr(vs, "search"):
-            vs.search("warmup", top_k=1)
+            vs.search("warmup", k=1)
     except Exception as e:
         print(f"[Warmup] FAISS: {e}", flush=True)
     try:

@@ -48,3 +48,4 @@ duckduckgo-search>=6.0.0
 # sounddevice>=0.4.6        # voice_trainer_plugin (needs PortAudio on Linux)
 # python-telegram-bot>=20.0
 # firebase-admin>=6.0.0
+flask-limiter>=4.0
