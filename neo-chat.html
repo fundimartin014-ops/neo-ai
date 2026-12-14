@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+// NEO AUTH: X-Neo-Key is required for /api/* (except /api/health).
+// The secret is stored in localStorage on first visit.
+function neoApiKey() {
+    return localStorage.getItem("neo_api_key") || "";
+}
+function neoEnsureKey() {
+    if (!localStorage.getItem("neo_api_key")) {
+        var k = prompt("Neo API key (paste your NEO_API_SECRET from .env):");
+        if (k) localStorage.setItem("neo_api_key", k.trim());
+    }
+}
+function neoAuthHeaders(extra) {
+    var h = Object.assign({}, extra || {});
+    var key = neoApiKey();
+    if (key) h["X-Neo-Key"] = key;
+    return h;
+}
+document.addEventListener("DOMContentLoaded", neoEnsureKey);
+</script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neo AI - NoSignups Tools</title>

@@ -1,3 +1,18 @@
+// NEO AUTH: inject X-Neo-Key on all fetch calls
+(function() {
+    function neoApiKey() { return localStorage.getItem("neo_api_key") || ""; }
+    var _origFetch = window.fetch;
+    window.fetch = function(url, opts) {
+        opts = opts || {};
+        if (typeof url === "string" && url.includes("/api/") && !url.includes("/api/health")) {
+            opts.headers = Object.assign({}, opts.headers || {});
+            var k = neoApiKey();
+            if (k) opts.headers["X-Neo-Key"] = k;
+        }
+        return _origFetch(url, opts);
+    };
+})();
+
 // quick_panel.js — floating panel with profile badge + quick-launch buttons.
 // Injected by launcher into the chat page.
 (function(){
